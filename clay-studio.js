@@ -330,10 +330,14 @@
       pen.scale(.3,.3);
       clay(pen,outline('Circle'),color,'Classic');
     }));
-    fillChoices('decoration',decorations,name=>buttonWithIcon(name,'decoration',name,pen=>{
-      pen.scale(1.55,1.55);
-      decorate(pen,name);
-    }));
+    fillChoices('decoration',decorations,name=>{
+      const button=buttonWithIcon(name,'decoration',name,pen=>{
+        pen.scale(1.55,1.55);
+        decorate(pen,name);
+      });
+      bindDecoration(button);
+      return button;
+    });
   }
 
   const icons = {
@@ -620,7 +624,7 @@
   }
   for (const event of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(event,endCanvas);
 
-  for (const button of page.querySelectorAll('[data-choice="decoration"]')) {
+  function bindDecoration(button) {
     let drag;
     button.addEventListener('pointerdown',event=>{
       if (event.button!==0 || drag) return;
