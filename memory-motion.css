@@ -1,0 +1,43 @@
+.memory-page .p2-leaf {
+  transform: translate(var(--leaf-x, 0px), var(--leaf-y, 0px));
+  pointer-events: none;
+}
+
+.memory-page .p2-leaf img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: var(--joint-x, 50%) var(--joint-y, 50%);
+}
+
+/* The hit area stays fixed as the image swings. Transparent margins remain click-through. */
+.memory-page .p2-leaf::after {
+  content: "";
+  position: absolute;
+  left: var(--ink-left, 0px);
+  top: var(--ink-top, 0px);
+  width: var(--ink-width, 0px);
+  height: var(--ink-height, 0px);
+  clip-path: var(--leaf-hit-shape);
+  pointer-events: auto;
+}
+.p2-leaf-left { --leaf-hit-shape: polygon(15% 10%, 26% 6%, 43% 22%, 53% 24%, 66% 4%, 82% 0%, 93% 15%, 100% 38%, 94% 66%, 71% 86%, 65% 100%, 46% 89%, 39% 75%, 18% 66%, 0 41%, 12% 25%); }
+.p2-leaf-right { --leaf-hit-shape: polygon(0 16%, 15% 9%, 43% 22%, 52% 7%, 64% 0, 79% 3%, 87% 27%, 100% 39%, 90% 67%, 71% 87%, 62% 100%, 56% 78%, 37% 66%, 19% 66%, 8% 49%, 10% 29%); }
+
+.memory-page .p2-bird,
+.memory-page .p2-coffee {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.memory-page .p2-bird img,
+.memory-page .p2-coffee img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.memory-page .p2-bird[hidden] { display: none; }
+.memory-page .p2-bird[data-departing] { pointer-events: none; }
+.memory-page .p2-coffee img { transform-origin: 50% 85%; }

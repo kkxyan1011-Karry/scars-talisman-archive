@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "scripts": {
+    "build:stories": "esbuild stories/index.jsx --bundle --minify --outfile=stories.bundle.js --jsx=automatic",
+    "build:cover": "esbuild cover-growth.js --bundle --minify --outfile=cover-growth.bundle.js",
+    "dev": "node server.cjs",
+    "start": "node server.cjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

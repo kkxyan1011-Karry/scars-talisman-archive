@@ -1,0 +1,90 @@
+.cover-layers,
+.cover-static {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cover-runway.is-growing {
+  --growth-distance: 360px;
+}
+
+.cover-runway.is-growing::after {
+  content: "";
+  display: block;
+  height: var(--growth-distance);
+}
+
+/* Clip horizontal overflow without creating a scroll container for the sticky cover. */
+body:has(> .cover-runway.is-growing) { overflow-x: clip; }
+
+.cover-runway.is-growing .cover {
+  position: sticky;
+  top: 0;
+}
+
+.cover-runway.is-art-ready :is(.cover-layers, .cover-static) { display: block; }
+.cover-runway.is-art-ready .center-composite {
+  position: relative;
+  pointer-events: none;
+  visibility: hidden;
+}
+.cover-runway.is-growing .intro { opacity: var(--cover-intro, 0); }
+.cover-runway.is-growing .explore-button { opacity: var(--cover-cta, 0); }
+.cover-runway.is-growing .explore-button:disabled { pointer-events: none; }
+
+.cover .title {
+  width: min(22.03vw, 423px);
+  transform: none;
+}
+
+.cover .title img, .cover .intro img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cover .intro { width: min(16.05vw, 308px); }
+.cover .cover-tagline-label,
+.cover .cover-about-label,
+.cover .explore-button img {
+  display: block;
+  height: auto;
+}
+.cover-text-filters { position: absolute; pointer-events: none; }
+.cover-tagline-label {
+  width: clamp(135px, 10.32vw, 198px);
+  filter: url("#cover-regular-strokes");
+}
+.cover-about-label { width: clamp(42px, 2.82vw, 54px); }
+.cover .explore-button { display: grid; place-items: center; }
+.cover .explore-button img { width: clamp(171px, 11vw, 211px); }
+
+@media (width > 700px) and (pointer: fine) {
+  .cover-runway .intro {
+    max-width: calc(23.5% - 14px);
+  }
+
+  .cover-runway .explore-button {
+    --button-height: clamp(40px, 3.34vw, 64px);
+    height: var(--button-height);
+    bottom: max(8px, min(5.4%, calc(78.1% - 37.2vw - var(--button-height) - 9px)));
+  }
+}
+
+@media (width <= 700px), (pointer: coarse) {
+  .cover .title { width: 40%; }
+  .cover .intro { width: 37%; }
+}
+
+.cover-draw {
+  fill: none;
+  stroke: white;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}

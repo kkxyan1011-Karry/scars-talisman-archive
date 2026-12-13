@@ -1,0 +1,122 @@
+.collective-page {
+  --garden-background: #FFF8E8;
+  display: grid;
+  align-items: center;
+  background: var(--garden-background);
+}
+.collective-page[hidden], .collective-detail[hidden] { display: none; }
+.collective-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, calc(100svh * 16 / 9));
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+}
+.collective-background-marks {
+  /* Exclude the reference fleck beside the upper petal (621–656 × 130–147 in the source). */
+  clip-path: polygon(evenodd,
+    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    48.1% 17.8%, 51.2% 17.8%, 51.2% 20.7%, 48.1% 20.7%, 48.1% 17.8%, 0 0);
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.collective-art {
+  position: absolute;
+  z-index: 5;
+  left: 30.9%;
+  top: 13.5%;
+  width: 38.65%;
+  height: auto;
+  pointer-events: none;
+}
+.collective-art img { display: block; width: 100%; height: auto; }
+.collective-petal-edge {
+  position: absolute;
+  inset: 0;
+  /* Restore only the interrupted outline from the intact source. */
+  clip-path: polygon(41.9% 7.3%, 43.3% 7.3%, 46.3% 10.9%, 46.3% 11.5%, 45% 11.5%);
+}
+.collective-works { position: absolute; inset: 0; pointer-events: none; }
+.collective-item {
+  position: absolute;
+  z-index: 3;
+  left: var(--work-x);
+  top: var(--work-y);
+  width: max(32px,var(--work-width));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  pointer-events: auto;
+}
+.collective-item.is-behind { z-index: 1; }
+.collective-item.is-user { z-index: 4; }
+.collective-item.is-inspected canvas { visibility: hidden; }
+.collective-item canvas { display: block; width: 100%; height: auto; pointer-events: none; }
+.collective-item:focus-visible { outline: 1px dashed #835b57; outline-offset: 1px; }
+.collective-detail {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  display: grid;
+  place-items: center;
+  color: #392a25;
+}
+.collective-detail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--garden-background) 83%, transparent);
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+.collective-detail.is-open::before { opacity: 1; }
+.collective-detail canvas {
+  position: relative;
+  width: min(75vw,66svh,650px);
+  height: auto;
+  pointer-events: none;
+}
+.collective-detail-close {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--frame-rule) + clamp(10px, 1.5vw, 26px));
+  right: calc(var(--frame) + clamp(12px, 2.5vw, 45px));
+  padding: 0 .2em;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: 400 clamp(36px, 4vw, 60px)/1 Arial, sans-serif;
+}
+@media (max-width: 640px) {
+  .collective-stage { width: 100%; aspect-ratio: 4 / 5; }
+  .collective-background-marks { top: 50%; translate: 0 -50%; }
+  .collective-art { left: 27%; top: 28%; width: 46%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collective-page[data-page-active] .page-header { animation: collective-fade 430ms ease both; }
+  .collective-page[data-page-active] .collective-art { animation: collective-fade 720ms 240ms ease both; }
+  .collective-page[data-page-active] .collective-item { animation: collective-arrive 580ms var(--work-delay) ease-out both; }
+  .collective-page[data-page-active] .collective-item.is-user { animation: collective-join 850ms 1480ms ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collective-detail::before { transition: none; }
+}
+@keyframes collective-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes collective-arrive {
+  from { opacity: 0; transform: translateY(7px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes collective-join {
+  from { opacity: 0; transform: translate(-19%, -14%) scale(1.28); }
+  to { opacity: 1; transform: none; }
+}

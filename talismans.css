@@ -1,0 +1,140 @@
+:root {
+  --talismans-cta-x: 725;
+  --talismans-cta-y: 971;
+  --talismans-cta-w: 474;
+  --talismans-cta-h: 91;
+}
+.talismans-page {
+  background: #f8eec2;
+}
+
+.talismans-stage {
+  /* Each unit maps to one pixel on the 1920 × 1080 reference. */
+  --unit: calc(100cqw / 1920);
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.talismans-copy-backing, .talismans-art, .talismans-title, .talismans-paragraph, .talismans-workshop {
+  position: absolute;
+  top: calc(var(--y) * var(--unit));
+  left: calc(var(--x) * var(--unit));
+  width: calc(var(--width) * var(--unit));
+  height: auto;
+  margin: 0;
+}
+
+.talismans-copy-backing {
+  --x: 515;
+  --y: 172;
+  --width: 925;
+  --arrive-at: 165ms;
+  height: calc(796 * var(--unit));
+  z-index: 1;
+  --backing-opacity: .45;
+  opacity: var(--backing-opacity);
+  mask-image: url("assets/page4/copy-backing-mask.png"),
+    linear-gradient(to right,transparent,black 4% 96%,transparent),
+    linear-gradient(to bottom,transparent,black 4% 96%,transparent);
+  mask-composite: intersect;
+  mask-size: 100% 100%;
+  pointer-events: none;
+}
+.talismans-title, .talismans-paragraph, .talismans-workshop { z-index: 2; }
+
+.talismans-left { --x: 0; --y: 50; --width: 515; transform-origin: 72% bottom; }
+.talismans-right { --x: 1362; --y: 1; --width: 545; transform-origin: 29% bottom; }
+.talismans-title { --x: 195; --y: 458; --width: 317; aspect-ratio: 317 / 404; }
+.talismans-title img, .talismans-paragraph img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.talismans-title .talismans-title-line { position: absolute; inset: 0; }
+.talismans-title-line:nth-of-type(1) { clip-path: inset(0 0 83%); --arrive-at: 0ms; }
+.talismans-title-line:nth-of-type(2) { clip-path: inset(26% 0 55%); --arrive-at: 110ms; }
+.talismans-title-line:nth-of-type(3) { clip-path: inset(54% 0 26%); --arrive-at: 220ms; }
+.talismans-title-line:nth-of-type(4) { clip-path: inset(82% 0 0); --arrive-at: 330ms; }
+
+.talismans-paragraph { --x: 526; }
+.talismans-interviews { --y: 191; --width: 897; --arrive-at: 165ms; }
+.talismans-clay { --y: 420; --width: 889; --arrive-at: 340ms; }
+.talismans-online { --y: 648; --width: 901; --arrive-at: 515ms; }
+.talismans-meaning { --y: 842; --width: 863; --arrive-at: 690ms; }
+
+.talismans-readable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.talismans-workshop {
+  --x: calc(var(--talismans-cta-x) + (var(--talismans-cta-w) - 418) / 2);
+  --y: var(--talismans-cta-y);
+  --width: 418;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 1;
+  transition: transform 190ms ease-out;
+}
+
+.talismans-workshop-base {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 190ms ease-out;
+}
+.talismans-workshop:is(:hover, :focus-visible) { transform: scale(1.018); }
+.talismans-workshop:is(:hover, :focus-visible) .talismans-workshop-base {
+  filter: brightness(1.035) drop-shadow(0 3px 3px rgb(68 45 13 / 20%));
+}
+.talismans-workshop:active { transform: scale(.99); }
+.talismans-workshop:active .talismans-workshop-base {
+  filter: brightness(.985) drop-shadow(0 1px 1px rgb(68 45 13 / 15%));
+}
+.talismans-workshop-label {
+  position: absolute;
+  left: 50%;
+  /* Center the glyphs on the filled face, above the baked-in shadow. */
+  top: calc(42 * var(--unit));
+  width: calc(303 * var(--unit));
+  transform: translate(-50%, -50%);
+  height: auto;
+}
+.talismans-filter-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .talismans-stage.has-motion:not(.has-entered) :is(.talismans-title-line, .talismans-paragraph, .talismans-copy-backing) { opacity: 0; }
+  .talismans-stage.has-entered .talismans-copy-backing {
+    animation: talismans-backing-arrive 470ms cubic-bezier(.2,.7,.3,1) var(--arrive-at) both;
+  }
+  .talismans-stage.has-entered :is(.talismans-title-line, .talismans-paragraph) {
+    animation: talismans-text-arrive 470ms cubic-bezier(.2,.7,.3,1) var(--arrive-at) both;
+  }
+  .talismans-stage.is-in-view .talismans-art {
+    animation: talismans-hand-breathe 6.8s ease-in-out infinite;
+  }
+  .talismans-stage.is-in-view .talismans-right { animation-delay: -1.7s; }
+}
+@keyframes talismans-backing-arrive {
+  from { opacity: 0; transform: translateY(calc(6 * var(--unit))); }
+  to { opacity: var(--backing-opacity); transform: none; }
+}
+@keyframes talismans-text-arrive {
+  from { opacity: 0; transform: translateY(calc(6 * var(--unit))); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes talismans-hand-breathe {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.004); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talismans-workshop, .talismans-workshop-base { transition: none; }
+}

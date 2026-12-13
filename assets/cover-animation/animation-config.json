@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 2709,
+    "height": 2715
+  },
+  "viewBox": {
+    "x": 0,
+    "y": 0,
+    "width": 903,
+    "height": 905
+  },
+  "pixelsPerSceneUnit": 3,
+  "coordinateSystem": "x right, y down. Layer file bounds are full canvas. Use transformOrigin for 903 × 905 scene CSS dimensions, or anchorPixels for the native PNG dimensions. A responsive renderer should proportionally scale scene origins, or use transformOriginPercent.",
+  "rig": {
+    "stemRoot": {
+      "x": 478,
+      "y": 838
+    },
+    "stemTip": {
+      "x": 450,
+      "y": 270
+    },
+    "stemPath": "M 478 838 C 471 701 516 581 593 483 C 655 406 644 339 613 307 C 581 270 525 255 450 270",
+    "leafJoint": {
+      "x": 622,
+      "y": 304
+    },
+    "corollaMembers": [
+      "petal-01",
+      "petal-02",
+      "petal-03",
+      "petal-04",
+      "petal-05",
+      "flower-center",
+      "flower-collar"
+    ],
+    "handGroupClipPath": "M 0 0 L 903 0 L 903 727 L 786 727 C 706 842 585 905 451 905 C 310 905 185 845 116 727 L 0 727 Z"
+  },
+  "layers": [
+    {
+      "id": "circle-background",
+      "file": "circle-background-clean.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 0,
+      "anchorScene": {
+        "x": 451,
+        "y": 501
+      },
+      "anchorPixels": {
+        "x": 1353,
+        "y": 1503
+      },
+      "transformOrigin": "451px 501px",
+      "transformOriginPercent": "49.9446% 55.3591%",
+      "notes": "fixed"
+    },
+    {
+      "id": "yellow-circle",
+      "file": "yellow-circle.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 1,
+      "anchorScene": {
+        "x": 568,
+        "y": 83
+      },
+      "anchorPixels": {
+        "x": 1704,
+        "y": 249
+      },
+      "transformOrigin": "568px 83px",
+      "transformOriginPercent": "62.9014% 9.1713%",
+      "notes": "fixed"
+    },
+    {
+      "id": "stem",
+      "file": "stem.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 2,
+      "anchorScene": {
+        "x": 478,
+        "y": 838
+      },
+      "anchorPixels": {
+        "x": 1434,
+        "y": 2514
+      },
+      "transformOrigin": "478px 838px",
+      "transformOriginPercent": "52.9347% 92.5967%",
+      "notes": "root anchored; reveal along stemPath"
+    },
+    {
+      "id": "leaf-01",
+      "file": "leaf-01.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 3,
+      "anchorScene": {
+        "x": 622,
+        "y": 304
+      },
+      "anchorPixels": {
+        "x": 1866,
+        "y": 912
+      },
+      "transformOrigin": "622px 304px",
+      "transformOriginPercent": "68.8815% 33.5912%",
+      "notes": "plant; leaf joint"
+    },
+    {
+      "id": "petal-02",
+      "file": "petal-02.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 4,
+      "anchorScene": {
+        "x": 304,
+        "y": 219
+      },
+      "anchorPixels": {
+        "x": 912,
+        "y": 657
+      },
+      "transformOrigin": "304px 219px",
+      "transformOriginPercent": "33.6656% 24.1989%",
+      "notes": "corolla"
+    },
+    {
+      "id": "petal-03",
+      "file": "petal-03.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 5,
+      "anchorScene": {
+        "x": 292,
+        "y": 286
+      },
+      "anchorPixels": {
+        "x": 876,
+        "y": 858
+      },
+      "transformOrigin": "292px 286px",
+      "transformOriginPercent": "32.3367% 31.6022%",
+      "notes": "corolla"
+    },
+    {
+      "id": "petal-04",
+      "file": "petal-04.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 6,
+      "anchorScene": {
+        "x": 324,
+        "y": 329
+      },
+      "anchorPixels": {
+        "x": 972,
+        "y": 987
+      },
+      "transformOrigin": "324px 329px",
+      "transformOriginPercent": "35.8804% 36.3536%",
+      "notes": "corolla"
+    },
+    {
+      "id": "flower-collar",
+      "file": "flower-collar-clean.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 7,
+      "anchorScene": {
+        "x": 450,
+        "y": 270
+      },
+      "anchorPixels": {
+        "x": 1350,
+        "y": 810
+      },
+      "transformOrigin": "450px 270px",
+      "transformOriginPercent": "49.8339% 29.8343%",
+      "notes": "corolla; stem-to-face junction"
+    },
+    {
+      "id": "flower-center",
+      "file": "flower-center-clean.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 10.5,
+      "anchorScene": {
+        "x": 450,
+        "y": 270
+      },
+      "anchorPixels": {
+        "x": 1350,
+        "y": 810
+      },
+      "transformOrigin": "450px 270px",
+      "transformOriginPercent": "49.8339% 29.8343%",
+      "notes": "corolla; follows stem tip"
+    },
+    {
+      "id": "petal-01",
+      "file": "petal-01-clean-edge.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 9,
+      "anchorScene": {
+        "x": 363,
+        "y": 225
+      },
+      "anchorPixels": {
+        "x": 1089,
+        "y": 675
+      },
+      "transformOrigin": "363px 225px",
+      "transformOriginPercent": "40.1993% 24.8619%",
+      "notes": "corolla"
+    },
+    {
+      "id": "petal-05",
+      "file": "petal-05.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 10,
+      "anchorScene": {
+        "x": 369,
+        "y": 347
+      },
+      "anchorPixels": {
+        "x": 1107,
+        "y": 1041
+      },
+      "transformOrigin": "369px 347px",
+      "transformOriginPercent": "40.8638% 38.3425%",
+      "notes": "corolla"
+    },
+    {
+      "id": "hand-left",
+      "file": "hand-left.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 11,
+      "anchorScene": {
+        "x": 436,
+        "y": 899
+      },
+      "anchorPixels": {
+        "x": 1308,
+        "y": 2697
+      },
+      "transformOrigin": "436px 899px",
+      "transformOriginPercent": "48.2835% 99.3370%",
+      "notes": "left wrist"
+    },
+    {
+      "id": "hand-right",
+      "file": "hand-right.png",
+      "x": 0,
+      "y": 0,
+      "width": 2709,
+      "height": 2715,
+      "zIndex": 12,
+      "anchorScene": {
+        "x": 552,
+        "y": 899
+      },
+      "anchorPixels": {
+        "x": 1656,
+        "y": 2697
+      },
+      "transformOrigin": "552px 899px",
+      "transformOriginPercent": "61.1296% 99.3370%",
+      "notes": "right wrist"
+    }
+  ],
+  "previews": {
+    "rest": "assembled-preview.png",
+    "articulation": "motion-preview.png",
+    "earlyGrowth": "growth-preview.png"
+  },
+  "sourceNotes": "Author-provided PNG layers and circular JPEG. Hidden joins reconstructed from nearby pixels in the source art. The yellow ornament is limited to the resolution in the flattened original."
+}
