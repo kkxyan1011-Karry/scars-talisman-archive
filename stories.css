@@ -194,7 +194,7 @@
 }
 .stories-hint { left: 11%; top: 53%; font-size: clamp(8px, .86cqw, 17px); }
 @media (prefers-reduced-motion: no-preference) {
-  .stories-page[data-page-active] .story-photo-set { animation: photo-wall-in 480ms calc(var(--index, 0) * 32ms ease-out both; }
+  .stories-page[data-page-active] .story-photo-set { animation: photo-wall-in 480ms calc(var(--index, 0) * 32ms) ease-out both; }
 }
 @keyframes photo-wall-in { from { opacity: 0; translate: 0 8px; } }
 
