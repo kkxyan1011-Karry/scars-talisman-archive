@@ -7,6 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const runway = document.querySelector('.cover-runway');
 const artwork = runway.querySelector('.cover-layers');
+const artFrame = artwork.closest('.center-art');
 const stationary = runway.querySelector('.cover-static');
 const intro = runway.querySelector('.intro');
 const button = runway.querySelector('.explore-button');
@@ -16,6 +17,8 @@ const { viewBox, rig, pixelsPerSceneUnit } = config;
 const orderedLayers = [...config.layers].sort((a, b) => a.zIndex - b.zIndex);
 const parts = new Map();
 const loading = [];
+const compactLayers = [];
+const needsFullArtwork = () => artFrame.getBoundingClientRect().width * devicePixelRatio > 1500;
 let timeline;
 
 function svg(parent, name, attributes = {}) {
@@ -37,7 +40,9 @@ function addLayer(parent, layer) {
     image.addEventListener('load', resolve, { once: true });
     image.addEventListener('error', reject, { once: true });
   }));
-  image.setAttribute('href', `assets/cover-refined/layers/${layer.file}`);
+  const compact = layer.compactFile && !needsFullArtwork();
+  image.setAttribute('href', `assets/cover-refined/layers/${compact ? layer.compactFile : layer.file}`);
+  if (compact) compactLayers.push({image, file: layer.file});
   parts.set(layer.id, { node: wrapper, anchor: layer.anchorScene });
   return wrapper;
 }
@@ -184,6 +189,18 @@ function setup() {
 }
 
 setup();
+if (compactLayers.length) {
+  const qualityObserver = new ResizeObserver(() => {
+    if (!needsFullArtwork()) return;
+    qualityObserver.disconnect();
+    for (const {image, file} of compactLayers) {
+      const full = new Image();
+      full.src = `assets/cover-refined/layers/${file}`;
+      full.decode().then(() => image.setAttribute('href', full.src), () => {});
+    }
+  });
+  qualityObserver.observe(artFrame);
+}
 reducedMotion.addEventListener('change', setup);
 Promise.all(loading).then(() => runway.classList.add('is-art-ready'), () => {
   // Keep the existing full illustration available if an individual artwork file fails to load.

@@ -45,6 +45,7 @@ button { font: inherit; }
 }
 
 .memory-page { display: block; overflow: visible; background: #fff9d9; }
+.memory-page[data-art-requested] { --memory-desk-texture: url('assets/page2/desk-texture.7a2d580732bf.webp'); }
 .memory-frame { z-index: 10; }
 .memory-scene { position: absolute; inset: 0; overflow: visible; }
 .p2-table {
@@ -64,7 +65,7 @@ button { font: inherit; }
   position: absolute;
   inset: 0;
   background: linear-gradient(var(--desk-tint), var(--desk-tint)),
-    #e1c74f url('assets/page2/desk-texture.jpg') center / cover no-repeat;
+    #e1c74f var(--memory-desk-texture, none) center / cover no-repeat;
 }
 .p2-table::after {
   content: "";

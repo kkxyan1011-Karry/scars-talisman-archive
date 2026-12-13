@@ -102,8 +102,7 @@
     });
   }
 
-  const presets=read(presetKey) ?? generate();
-  save(presetKey,presets);
+  let presets;
   let library=read(workKey) ?? {latest:null,works:{}};
   function registerFinished() {
     const work=ClayStudio.collectiveWork();
@@ -162,6 +161,11 @@
   }
 
   function enter() {
+    presets ??= read(presetKey);
+    if (!presets) {
+      presets = generate();
+      save(presetKey,presets);
+    }
     registerFinished();
     const ids=Object.keys(library.works);
     const previous=ids.filter(id=>id!==library.latest).reverse().slice(0,3);

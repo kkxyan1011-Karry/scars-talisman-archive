@@ -40,7 +40,7 @@
   "layers": [
     {
       "id": "circle-background",
-      "file": "circle-background-clean.png",
+      "file": "circle-background-clean.40fa39069549.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -56,11 +56,12 @@
       },
       "transformOrigin": "451px 501px",
       "transformOriginPercent": "49.9446% 55.3591%",
-      "notes": "fixed"
+      "notes": "fixed",
+      "compactFile": "circle-background-clean.1500.7febcf11c921.webp"
     },
     {
       "id": "yellow-circle",
-      "file": "yellow-circle.png",
+      "file": "yellow-circle.12e10b97f839.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -76,11 +77,12 @@
       },
       "transformOrigin": "568px 83px",
       "transformOriginPercent": "62.9014% 9.1713%",
-      "notes": "fixed"
+      "notes": "fixed",
+      "compactFile": "yellow-circle.1500.00a22fa819a2.webp"
     },
     {
       "id": "stem",
-      "file": "stem.png",
+      "file": "stem.daf0d70b1295.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -96,11 +98,12 @@
       },
       "transformOrigin": "478px 838px",
       "transformOriginPercent": "52.9347% 92.5967%",
-      "notes": "root anchored; reveal along stemPath"
+      "notes": "root anchored; reveal along stemPath",
+      "compactFile": "stem.1500.5f56c3b0de05.webp"
     },
     {
       "id": "leaf-01",
-      "file": "leaf-01.png",
+      "file": "leaf-01.b3313294366f.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -116,11 +119,12 @@
       },
       "transformOrigin": "622px 304px",
       "transformOriginPercent": "68.8815% 33.5912%",
-      "notes": "plant; leaf joint"
+      "notes": "plant; leaf joint",
+      "compactFile": "leaf-01.1500.16c8b18d0aae.webp"
     },
     {
       "id": "petal-02",
-      "file": "petal-02.png",
+      "file": "petal-02.6fbb48a1fb1d.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -136,11 +140,12 @@
       },
       "transformOrigin": "304px 219px",
       "transformOriginPercent": "33.6656% 24.1989%",
-      "notes": "corolla"
+      "notes": "corolla",
+      "compactFile": "petal-02.1500.0ccf20269511.webp"
     },
     {
       "id": "petal-03",
-      "file": "petal-03.png",
+      "file": "petal-03.46890b4df041.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -156,11 +161,12 @@
       },
       "transformOrigin": "292px 286px",
       "transformOriginPercent": "32.3367% 31.6022%",
-      "notes": "corolla"
+      "notes": "corolla",
+      "compactFile": "petal-03.1500.c53b873bb8ed.webp"
     },
     {
       "id": "petal-04",
-      "file": "petal-04.png",
+      "file": "petal-04.afc3264e6c3a.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -176,11 +182,12 @@
       },
       "transformOrigin": "324px 329px",
       "transformOriginPercent": "35.8804% 36.3536%",
-      "notes": "corolla"
+      "notes": "corolla",
+      "compactFile": "petal-04.1500.a53a2d61a27d.webp"
     },
     {
       "id": "flower-collar",
-      "file": "flower-collar-clean.png",
+      "file": "flower-collar-clean.4c6563d2a379.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -196,11 +203,12 @@
       },
       "transformOrigin": "450px 270px",
       "transformOriginPercent": "49.8339% 29.8343%",
-      "notes": "corolla; stem-to-face junction"
+      "notes": "corolla; stem-to-face junction",
+      "compactFile": "flower-collar-clean.1500.70ab96529250.webp"
     },
     {
       "id": "flower-center",
-      "file": "flower-center-clean.png",
+      "file": "flower-center-clean.dd8f2cab2d94.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -216,11 +224,12 @@
       },
       "transformOrigin": "450px 270px",
       "transformOriginPercent": "49.8339% 29.8343%",
-      "notes": "corolla; follows stem tip"
+      "notes": "corolla; follows stem tip",
+      "compactFile": "flower-center-clean.1500.d192e9df0151.webp"
     },
     {
       "id": "petal-01",
-      "file": "petal-01-clean-edge.png",
+      "file": "petal-01-clean-edge.489bd856133f.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -236,11 +245,12 @@
       },
       "transformOrigin": "363px 225px",
       "transformOriginPercent": "40.1993% 24.8619%",
-      "notes": "corolla"
+      "notes": "corolla",
+      "compactFile": "petal-01-clean-edge.1500.8dae98b9998e.webp"
     },
     {
       "id": "petal-05",
-      "file": "petal-05.png",
+      "file": "petal-05.fe580f04e126.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -256,11 +266,12 @@
       },
       "transformOrigin": "369px 347px",
       "transformOriginPercent": "40.8638% 38.3425%",
-      "notes": "corolla"
+      "notes": "corolla",
+      "compactFile": "petal-05.1500.192100fd085d.webp"
     },
     {
       "id": "hand-left",
-      "file": "hand-left.png",
+      "file": "hand-left.8ccd0f79eaff.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -276,11 +287,12 @@
       },
       "transformOrigin": "436px 899px",
       "transformOriginPercent": "48.2835% 99.3370%",
-      "notes": "left wrist"
+      "notes": "left wrist",
+      "compactFile": "hand-left.1500.08fc4c090329.webp"
     },
     {
       "id": "hand-right",
-      "file": "hand-right.png",
+      "file": "hand-right.3000204dcd6c.webp",
       "x": 0,
       "y": 0,
       "width": 2709,
@@ -296,7 +308,8 @@
       },
       "transformOrigin": "552px 899px",
       "transformOriginPercent": "61.1296% 99.3370%",
-      "notes": "right wrist"
+      "notes": "right wrist",
+      "compactFile": "hand-right.1500.bc92370474ab.webp"
     }
   ],
   "previews": {

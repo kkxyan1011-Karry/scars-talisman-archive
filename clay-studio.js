@@ -313,23 +313,28 @@
     for (const [index,entry] of choices.entries()) group.append(make(entry,index));
   }
 
-  fillChoices('material',materials, (name,index) => buttonWithIcon(name,'material',name,pen=>{
-    pen.scale(.26,.26);
-    clay(pen,outline('Freeform'),['#e1aa9c','#d5ad8f','#e5cb9e','#b7b2ad'][index],name);
-  }));
-  fillChoices('shape',shapes,name=>buttonWithIcon(name,'shape',name,pen=>{
-    pen.scale(.25,.25);
-    pen.fillStyle='#ab7d76';
-    pen.fill(contour(outline(name)));
-  }));
-  fillChoices('color',colors,([name,color],index)=>buttonWithIcon(name,'color',index,pen=>{
-    pen.scale(.3,.3);
-    clay(pen,outline('Circle'),color,'Classic');
-  }));
-  fillChoices('decoration',decorations,name=>buttonWithIcon(name,'decoration',name,pen=>{
-    pen.scale(1.55,1.55);
-    decorate(pen,name);
-  }));
+  let choicesReady = false;
+  function prepareChoices() {
+    if (choicesReady) return;
+    choicesReady = true;
+    fillChoices('material',materials, (name,index) => buttonWithIcon(name,'material',name,pen=>{
+      pen.scale(.26,.26);
+      clay(pen,outline('Freeform'),['#e1aa9c','#d5ad8f','#e5cb9e','#b7b2ad'][index],name);
+    }));
+    fillChoices('shape',shapes,name=>buttonWithIcon(name,'shape',name,pen=>{
+      pen.scale(.25,.25);
+      pen.fillStyle='#ab7d76';
+      pen.fill(contour(outline(name)));
+    }));
+    fillChoices('color',colors,([name,color],index)=>buttonWithIcon(name,'color',index,pen=>{
+      pen.scale(.3,.3);
+      clay(pen,outline('Circle'),color,'Classic');
+    }));
+    fillChoices('decoration',decorations,name=>buttonWithIcon(name,'decoration',name,pen=>{
+      pen.scale(1.55,1.55);
+      decorate(pen,name);
+    }));
+  }
 
   const icons = {
     Drag:'M8 13V6a1.5 1.5 0 0 1 3 0v4-6a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v5-2a1.5 1.5 0 0 1 3 0v5c0 5-3 8-7 8-2 0-4-1-6-4l-3-4a1.6 1.6 0 0 1 2-2z',
@@ -753,6 +758,12 @@
     })};
   }
   page.addEventListener('site:leave',()=>{hint=undefined;clearDeleteControl();cancelMorph();});
-  page.addEventListener('site:enter',()=>{prepared=undefined;tool='Drag';sync();});
-  sync();
+  function enterStudio() {
+    prepareChoices();
+    prepared=undefined;
+    tool='Drag';
+    sync();
+  }
+  page.addEventListener('site:enter',enterStudio);
+  if (page.hasAttribute('data-page-active')) enterStudio();
 })();

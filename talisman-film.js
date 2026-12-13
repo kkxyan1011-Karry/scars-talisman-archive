@@ -55,6 +55,13 @@
   });
   video.addEventListener('play', () => region.classList.remove('has-ended'));
 
+  const filmPreload = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    video.preload = 'metadata';
+    filmPreload.disconnect();
+  }, { rootMargin: '360px 0px' });
+  filmPreload.observe(region);
+
   new IntersectionObserver(([entry]) => {
     const visible = entry.intersectionRect.height;
     if (entry.intersectionRatio < .01 || document.hidden) {

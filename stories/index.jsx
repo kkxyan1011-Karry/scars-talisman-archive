@@ -96,14 +96,21 @@ function PhotoStory({ src, alt, number }) {
 }
 
 const photoPage = document.querySelector('.stories-page');
-const mountedPhotos = Array.from(photoPage.querySelectorAll('.story-photo-mount'), mount => {
-  const photo = mount.querySelector('img');
-  const root = createRoot(mount);
-  const props = {src: photo.getAttribute('src'), alt: photo.alt, number: mount.dataset.story};
-  return key => root.render(<PhotoStory key={key} {...props} />);
-});
+let mountedPhotos = [];
 let photoSession = 0;
-for (const render of mountedPhotos) render(photoSession);
+
+function mountPhotos() {
+  mountedPhotos = Array.from(photoPage.querySelectorAll('.story-photo-mount'), mount => {
+    const photo = mount.querySelector('img');
+    const root = createRoot(mount);
+    const props = {src: photo.getAttribute('src'), alt: photo.alt, number: mount.dataset.story};
+    return key => root.render(<PhotoStory key={key} {...props} />);
+  });
+  for (const render of mountedPhotos) render(photoSession);
+}
+
+mountPhotos();
+
 photoPage.addEventListener('site:leave', () => {
   photoSession++;
   for (const render of mountedPhotos) render(photoSession);

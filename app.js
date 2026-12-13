@@ -48,6 +48,7 @@ function replayPanelEntrance(panel) {
 function openAbout(trigger) {
   if (aboutOpener) return;
   aboutOpener = trigger;
+  loadArtwork(aboutPanel, 'panel');
   trigger.setAttribute('aria-expanded', 'true');
   aboutPanel.inert = false;
   aboutPanel.setAttribute('aria-hidden', 'false');
@@ -82,6 +83,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 function activatePage(page) {
+  warmPage(portfolioPages[page - 1]);
   if (activePage === page) return;
   closeAbout();
   const leaving = portfolioPages[activePage - 1];
@@ -93,6 +95,35 @@ function activatePage(page) {
   entering.dispatchEvent(new Event('site:enter'));
   schedulePageReveal();
 }
+
+function loadArtwork(container, group) {
+  for (const image of container.querySelectorAll(`[data-${group}-src], [data-${group}-href]`)) {
+    const attribute = image.localName === 'image' ? 'href' : 'src';
+    const pending = `data-${group}-${attribute}`;
+    image.setAttribute(attribute, image.getAttribute(pending));
+    image.removeAttribute(pending);
+  }
+}
+
+function warmPage(page) {
+  if (page.hasAttribute('data-art-requested')) return;
+  page.setAttribute('data-art-requested', '');
+  loadArtwork(page, 'page');
+  if (page === storiesPage) {
+    const script = document.createElement('script');
+    script.src = 'stories.bundle.js';
+    document.head.append(script);
+  }
+}
+
+const upcomingArtwork = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    warmPage(entry.target);
+    upcomingArtwork.unobserve(entry.target);
+  }
+}, { rootMargin: '240px 0px' });
+for (const page of portfolioPages.slice(1)) upcomingArtwork.observe(page);
 
 const reducedPageMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const entryThreshold=.20;
@@ -122,6 +153,7 @@ let unlockedPage=4;
 let lastScroll=scrollY;
 let direction=1;
 let revealFrame=0;
+let interludeProgress;
 const mixRatio=(value,start,end)=>Math.min(1,Math.max(0,(value-start)/(end-start)));
 
 function unlockThrough(page) {
@@ -161,6 +193,7 @@ function revealPage(i,fraction) {
 function showPage(page,push=false,smoothJump=push) {
   unlockThrough(page);
   const target=portfolioPages[page-1];
+  warmPage(target);
   if(push) history.pushState({page},'',pageHashes[page-1]);
   const smooth=smoothJump && !reducedPageMotion.matches && Math.abs(target.getBoundingClientRect().top)>1;
   pendingPage=smooth?page:undefined;
@@ -182,7 +215,11 @@ function syncPageWithScroll() {
   lastScroll=scrollY;
   const height=document.documentElement.clientHeight;
   const bounds=interlude.getBoundingClientRect();
-  interlude.style.setProperty('--interlude-progress', ((height-bounds.top)/(height+bounds.height)).toFixed(3));
+  const progress = mixRatio(height - bounds.top, 0, height + bounds.height).toFixed(3);
+  if (progress !== interludeProgress) {
+    interludeProgress = progress;
+    interlude.style.setProperty('--interlude-progress', progress);
+  }
   const fractions=portfolioPages.map(page=>{
     if(page.hidden) return 0;
     const bounds=page.getBoundingClientRect();
@@ -232,6 +269,7 @@ const initialPage = pageHashes.indexOf(location.hash) + 1;
 if (initialPage > 1) showPage(initialPage);
 
 function setBook(open) {
+  if (open) loadArtwork(bookModal, 'panel');
   if (open && !memoryBookState.isBookOpen) replayPanelEntrance(bookModal);
   memoryBookState.isBookOpen = open;
   bookFootsteps.classList.toggle('has-started',open);
@@ -271,7 +309,10 @@ function renderMemoryBookState() {
   bookModal.setAttribute('aria-hidden', String(!memoryBookState.isBookOpen));
   const hasScene = memoryBookState.selectedScene !== null;
   if (hasScene) {
-    for (const detail of sceneDetails) detail.hidden = detail.dataset.story !== memoryBookState.selectedScene;
+    for (const detail of sceneDetails) {
+      detail.hidden = detail.dataset.story !== memoryBookState.selectedScene;
+      if (!detail.hidden) loadArtwork(detail, 'scene');
+    }
   }
   scenePanel.classList.toggle('is-open', hasScene);
   scenePanel.inert = !hasScene;
