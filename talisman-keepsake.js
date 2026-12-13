@@ -207,7 +207,7 @@
   cherish.querySelector('.keepsake-next').addEventListener('click',event=>{
     if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    document.getElementById('talisman-film').scrollIntoView({behavior: reducedPageMotion.matches ? 'instant' : 'smooth'});
+    talismanRender.scrollIntoView({behavior: reducedPageMotion.matches ? 'instant' : 'smooth'});
   });
 
   function drawLayer(ctx, box, image) {

@@ -31,6 +31,7 @@ jobs:
           cp index.html _site/
           npx --no-install esbuild ./*.css ./*.js --minify-whitespace --outdir=_site
           cp -R assets _site/
+          rm -f _site/assets/talisman-render.mp4 _site/assets/talisman-render.d03964e83cc5.mp4
           node <<'NODE'
           const { readFileSync, writeFileSync } = require('node:fs');
           const version = process.env.GITHUB_SHA.slice(0, 12);

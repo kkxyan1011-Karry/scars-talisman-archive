@@ -9,7 +9,7 @@ const talismansPage = document.getElementById('talismans');
 const creationPage = document.getElementById('create-talisman');
 const preservationPage = document.getElementById('preserve-talisman');
 const clayDisplayPage = document.getElementById('my-talisman');
-const talismanFilm = document.getElementById('talisman-film');
+const talismanRender = document.getElementById('talisman-render');
 const collectivePage = document.getElementById('collective-memory');
 const endingPage = document.getElementById('ending');
 const pageHashes = ['#cover', '#memories', '#stories', '#talismans', '#create-talisman', '#preserve-talisman', '#my-talisman', '#collective-memory', '#ending'];
@@ -149,6 +149,7 @@ function queueAdjacentArtwork(page) {
   clearTimeout(extraTimer);
   adjacentTimer = setTimeout(() => {
     const next = portfolioPages[page];
+    if (page === 7) warmPage(talismanRender);
     if (next) warmPage(next);
   }, 180);
 
@@ -169,6 +170,13 @@ const upcomingArtwork = new IntersectionObserver(entries => {
   }
 }, { rootMargin: artworkLead + 'px 0px' });
 for (const page of portfolioPages.slice(1)) upcomingArtwork.observe(page);
+upcomingArtwork.observe(talismanRender);
+
+const renderReveal = new IntersectionObserver(([entry]) => {
+  if (entry.intersectionRatio >= .2) talismanRender.classList.add('is-visible');
+  else if (entry.intersectionRatio < .01) talismanRender.classList.remove('is-visible');
+}, {threshold: [.01, .2]});
+renderReveal.observe(talismanRender);
 
 const reducedPageMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const entryThreshold=.20;
@@ -203,7 +211,7 @@ const mixRatio=(value,start,end)=>Math.min(1,Math.max(0,(value-start)/(end-start
 
 function unlockThrough(page) {
   unlockedPage=Math.max(unlockedPage,page,page>=7?9:4);
-  talismanFilm.hidden=unlockedPage<7;
+  talismanRender.hidden=unlockedPage<7;
   for(let i=4;i<portfolioPages.length;i++) portfolioPages[i].hidden=i+1>unlockedPage;
 }
 

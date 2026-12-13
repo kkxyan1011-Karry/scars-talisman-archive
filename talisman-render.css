@@ -1,0 +1,36 @@
+.talisman-render {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding-block: 8svh;
+  place-items: center;
+  isolation: isolate;
+  background: linear-gradient(#f9f0c9, #fff8e8);
+}
+.talisman-render[hidden] { display: none; }
+.talisman-render::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#f9f0c9, #fff9e8 30% 72%, #fff8e8);
+}
+.talisman-render-image {
+  display: block;
+  width: min(83%, 149.33svh);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.talisman-render::before, .talisman-render-image { opacity: 0; }
+.talisman-render.is-visible::before, .talisman-render.is-visible .talisman-render-image {
+  opacity: 1;
+  transition: opacity 450ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .talisman-render.is-visible::before, .talisman-render.is-visible .talisman-render-image { transition: none; }
+}
+@media (max-height: 600px) {
+  .talisman-render { padding-block-end: max(8svh, 50px); }
+}
