@@ -1,3 +1,4 @@
+const scriptVersion = new URL(document.currentScript.src).search;
 const aboutPanel = document.querySelector('.about-panel');
 const aboutToggle = aboutPanel.querySelector('.about-link');
 const cursor = document.querySelector('.custom-cursor');
@@ -111,7 +112,7 @@ function warmPage(page) {
   loadArtwork(page, 'page');
   if (page === storiesPage) {
     const script = document.createElement('script');
-    script.src = 'stories.bundle.js';
+    script.src = 'stories.bundle.js' + scriptVersion;
     document.head.append(script);
   }
 }

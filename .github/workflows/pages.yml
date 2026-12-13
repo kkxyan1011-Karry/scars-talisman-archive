@@ -31,6 +31,14 @@ jobs:
           cp index.html _site/
           npx --no-install esbuild ./*.css ./*.js --minify-whitespace --outdir=_site
           cp -R assets _site/
+          node <<'NODE'
+          const { readFileSync, writeFileSync } = require('node:fs');
+          const version = process.env.GITHUB_SHA.slice(0, 12);
+          const entry = '_site/index.html';
+          const html = readFileSync(entry, 'utf8');
+          writeFileSync(entry, html.replace(/((?:src|href)="[a-z0-9.-]+\.(?:css|js))"/gi,
+            (_, resource) => resource + '?v=' + version + '"'));
+          NODE
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
