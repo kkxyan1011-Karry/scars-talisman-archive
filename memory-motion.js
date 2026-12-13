@@ -5,16 +5,16 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   // Pixel coordinates in the source bitmaps. Each anchor sits inside opaque paint.
   const leaves = [
-    { selector: '.p2-leaf-left', leafJoint: [789, 260], stemJoint: [249, 430], ink: [0, 0, 878, 1835], angle: -2.4, duration: 2300 },
-    { selector: '.p2-leaf-right', leafJoint: [470, 445], stemJoint: [560, 224], ink: [356, 0, 1097, 1957], angle: 1.85, duration: 2830 },
+    { selector: '.p2-leaf-left', sourceSize: [1152, 1835], leafJoint: [789, 260], stemJoint: [249, 430], ink: [0, 0, 878, 1835], angle: -2.4, duration: 2300 },
+    { selector: '.p2-leaf-right', sourceSize: [1453, 1957], leafJoint: [470, 445], stemJoint: [560, 224], ink: [356, 0, 1097, 1957], angle: 1.85, duration: 2830 },
   ];
 
-  function fit(image) {
-    const scale = Math.min(image.clientWidth / image.naturalWidth, image.clientHeight / image.naturalHeight);
+  function fit(image, width, height) {
+    const scale = Math.min(image.clientWidth / width, image.clientHeight / height);
     return {
       scale,
-      x: (image.clientWidth - image.naturalWidth * scale) / 2,
-      y: (image.clientHeight - image.naturalHeight * scale) / 2,
+      x: (image.clientWidth - width * scale) / 2,
+      y: (image.clientHeight - height * scale) / 2,
     };
   }
 
@@ -26,8 +26,8 @@
 
     function placeJoint() {
       if (!base.naturalWidth || !image.naturalWidth) return;
-      const stem = fit(base);
-      const fitted = fit(image);
+      const stem = fit(base, 813, 1718);
+      const fitted = fit(image, ...leaf.sourceSize);
       const jointX = fitted.x + leaf.leafJoint[0] * fitted.scale;
       const jointY = fitted.y + leaf.leafJoint[1] * fitted.scale;
       const baseStyle = getComputedStyle(base);

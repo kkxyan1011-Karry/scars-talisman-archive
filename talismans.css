@@ -31,7 +31,7 @@
   --x: 515;
   --y: 172;
   --width: 925;
-  --arrive-at: 165ms;
+  --arrive-at: 85ms;
   height: calc(796 * var(--unit));
   z-index: 1;
   --backing-opacity: .45;
@@ -55,15 +55,15 @@
 }
 .talismans-title .talismans-title-line { position: absolute; inset: 0; }
 .talismans-title-line:nth-of-type(1) { clip-path: inset(0 0 83%); --arrive-at: 0ms; }
-.talismans-title-line:nth-of-type(2) { clip-path: inset(26% 0 55%); --arrive-at: 110ms; }
-.talismans-title-line:nth-of-type(3) { clip-path: inset(54% 0 26%); --arrive-at: 220ms; }
-.talismans-title-line:nth-of-type(4) { clip-path: inset(82% 0 0); --arrive-at: 330ms; }
+.talismans-title-line:nth-of-type(2) { clip-path: inset(26% 0 55%); --arrive-at: 65ms; }
+.talismans-title-line:nth-of-type(3) { clip-path: inset(54% 0 26%); --arrive-at: 130ms; }
+.talismans-title-line:nth-of-type(4) { clip-path: inset(82% 0 0); --arrive-at: 195ms; }
 
 .talismans-paragraph { --x: 526; }
-.talismans-interviews { --y: 191; --width: 897; --arrive-at: 165ms; }
-.talismans-clay { --y: 420; --width: 889; --arrive-at: 340ms; }
-.talismans-online { --y: 648; --width: 901; --arrive-at: 515ms; }
-.talismans-meaning { --y: 842; --width: 863; --arrive-at: 690ms; }
+.talismans-interviews { --y: 191; --width: 897; --arrive-at: 85ms; }
+.talismans-clay { --y: 420; --width: 889; --arrive-at: 155ms; }
+.talismans-online { --y: 648; --width: 901; --arrive-at: 225ms; }
+.talismans-meaning { --y: 842; --width: 863; --arrive-at: 295ms; }
 
 .talismans-readable {
   position: absolute;

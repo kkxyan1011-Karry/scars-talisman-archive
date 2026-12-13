@@ -183,12 +183,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .preservation-page[data-page-active] .preservation-layout, .preservation-page[data-page-active] .preservation-actions { animation: keepsake-enter 620ms ease-out both; }
   .preservation-page[data-page-active] .memory-action { animation-delay: 160ms; }
-  .cherishing-page[data-page-active] .keepsake-clay { animation: hug-body 690ms 90ms ease-out both; }
-  .cherishing-page[data-page-active] .keepsake-envelope { animation: hug-letter 830ms 860ms ease-out both; }
-  .cherishing-page[data-page-active] .keepsake-palm { animation: hug-palm 630ms 1570ms ease-out both; }
-  .cherishing-page[data-page-active] .keepsake-message { animation: keepsake-enter 550ms 2420ms ease-out both; }
-  .cherishing-page[data-page-active] .keepsake-subtitle { animation: keepsake-enter 550ms 2650ms ease-out both; }
-  .cherishing-page[data-page-active] .keepsake-actions { animation: keepsake-enter 570ms 2930ms ease-out both; }
+  .cherishing-page[data-page-active] .keepsake-clay { animation: hug-body 560ms 0ms ease-out both; }
+  .cherishing-page[data-page-active] .keepsake-envelope { animation: hug-letter 600ms 150ms ease-out both; }
+  .cherishing-page[data-page-active] .keepsake-palm { animation: hug-palm 490ms 280ms ease-out both; }
+  .cherishing-page[data-page-active] .keepsake-message { animation: keepsake-enter 470ms 100ms ease-out both; }
+  .cherishing-page[data-page-active] .keepsake-subtitle { animation: keepsake-enter 470ms 170ms ease-out both; }
+  .cherishing-page[data-page-active] .keepsake-actions { animation: keepsake-enter 480ms 270ms ease-out both; }
 }
 @keyframes keepsake-enter { from { opacity: 0; translate: 0 9px; } to { opacity: 1; translate: 0 0; } }
 .keepsake-palm-left { --palm-side: -1; }

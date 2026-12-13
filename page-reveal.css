@@ -1,8 +1,14 @@
-[data-page-reveal] > :is(.topbar,.page-frame,.memory-scene,.stories-stage,.talismans-stage,.clay-shell,.preservation-content,.cherishing-content,.collective-stage,.ending-content),
+[data-page-reveal] > .topbar {
+  opacity: var(--reveal-header);
+}
+[data-page-reveal] > :is(.page-frame,.memory-scene,.stories-stage,.talismans-stage,.clay-shell,.cherishing-content,.collective-stage,.ending-content) {
+  opacity: var(--reveal-content);
+}
+/* Keep the envelope's separate sealing fade and the cover's scroll-driven opacity. */
+[data-page-reveal] > .preservation-content,
 .cover[data-page-reveal] > :is(.title,.intro,.center-art,.plants,.explore-button) {
   filter: opacity(var(--reveal-content));
 }
-
 .page-seam {
   position: absolute;
   z-index: -1;

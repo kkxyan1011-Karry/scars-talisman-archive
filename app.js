@@ -84,7 +84,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 function activatePage(page) {
-  warmPage(portfolioPages[page - 1]);
+  warmPage(portfolioPages[page - 1], 'high');
   if (activePage === page) return;
   closeAbout();
   const leaving = portfolioPages[activePage - 1];
@@ -94,36 +94,80 @@ function activatePage(page) {
   const entering = portfolioPages[page - 1];
   entering.setAttribute('data-page-active','');
   entering.dispatchEvent(new Event('site:enter'));
+  queueAdjacentArtwork(page);
   schedulePageReveal();
 }
 
-function loadArtwork(container, group) {
-  for (const image of container.querySelectorAll(`[data-${group}-src], [data-${group}-href]`)) {
+function loadArtwork(container, group, priority = 'auto') {
+  const artwork = container.querySelectorAll(`[data-${group}-src], [data-${group}-href]`);
+  for (const image of artwork) {
     const attribute = image.localName === 'image' ? 'href' : 'src';
     const pending = `data-${group}-${attribute}`;
+    if (attribute === 'src') {
+      image.fetchPriority = priority;
+      image.decoding = 'async';
+      if (image.dataset.pageSrcset) image.srcset = image.dataset.pageSrcset;
+    }
     image.setAttribute(attribute, image.getAttribute(pending));
     image.removeAttribute(pending);
+    if (priority === 'low' && attribute === 'src') image.decode().catch(() => {});
   }
+  return artwork;
 }
 
-function warmPage(page) {
-  if (page.hasAttribute('data-art-requested')) return;
+const warmedPages = new WeakMap();
+
+function warmPage(page, priority = 'low') {
+  const previous = warmedPages.get(page);
+  if (previous) {
+    if (previous.priority === 'low' && priority === 'high') {
+      previous.priority = priority;
+      for (const image of previous.artwork) {
+        if (image.localName === 'img') image.fetchPriority = priority;
+      }
+      if (previous.script) previous.script.fetchPriority = priority;
+    }
+    return;
+  }
   page.setAttribute('data-art-requested', '');
-  loadArtwork(page, 'page');
+  const state = { priority, artwork: loadArtwork(page, 'page', priority) };
+  warmedPages.set(page, state);
   if (page === storiesPage) {
-    const script = document.createElement('script');
-    script.src = 'stories.bundle.js' + scriptVersion;
-    document.head.append(script);
+    state.script = document.createElement('script');
+    state.script.fetchPriority = priority;
+    state.script.src = 'stories.bundle.js' + scriptVersion;
+    document.head.append(state.script);
+  }
+  page.dispatchEvent(new Event('site:warm'));
+}
+
+let adjacentTimer;
+let extraTimer;
+
+function queueAdjacentArtwork(page) {
+  clearTimeout(adjacentTimer);
+  clearTimeout(extraTimer);
+  adjacentTimer = setTimeout(() => {
+    const next = portfolioPages[page];
+    if (next) warmPage(next);
+  }, 180);
+
+  const connection = navigator.connection;
+  if (page > 1 && connection?.effectiveType === '4g' && !connection.saveData &&
+      connection.downlink >= 5 && connection.rtt <= 200 && portfolioPages[page + 1]) {
+    extraTimer = setTimeout(() => warmPage(portfolioPages[page + 1]), 1500);
   }
 }
 
+const artworkLead = Math.min(750, Math.round(document.documentElement.clientHeight * .75));
 const upcomingArtwork = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
-    warmPage(entry.target);
+    warmPage(entry.target, entry.boundingClientRect.top < entry.rootBounds.bottom - artworkLead
+      ? 'high' : 'low');
     upcomingArtwork.unobserve(entry.target);
   }
-}, { rootMargin: '240px 0px' });
+}, { rootMargin: artworkLead + 'px 0px' });
 for (const page of portfolioPages.slice(1)) upcomingArtwork.observe(page);
 
 const reducedPageMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -179,6 +223,7 @@ function revealPage(i,fraction) {
     if(state.amount!==-1) {
       surface.removeAttribute('data-page-reveal');
       style.removeProperty('--reveal-content');
+      style.removeProperty('--reveal-header');
       state.amount=-1;
     }
     return;
@@ -186,15 +231,16 @@ function revealPage(i,fraction) {
   const amount=Math.round(fraction*1000)/1000;
   if(amount===state.amount) return;
   state.amount=amount;
-  const contentProgress=mixRatio(fraction,.19,.78);
+  const contentProgress=mixRatio(fraction,.19,.58);
   style.setProperty('--reveal-content',contentProgress.toFixed(3));
+  style.setProperty('--reveal-header',mixRatio(fraction,.18,.40).toFixed(3));
   surface.setAttribute('data-page-reveal','');
 }
 
 function showPage(page,push=false,smoothJump=push) {
   unlockThrough(page);
   const target=portfolioPages[page-1];
-  warmPage(target);
+  warmPage(target, 'high');
   if(push) history.pushState({page},'',pageHashes[page-1]);
   const smooth=smoothJump && !reducedPageMotion.matches && Math.abs(target.getBoundingClientRect().top)>1;
   pendingPage=smooth?page:undefined;
@@ -268,9 +314,13 @@ schedulePageReveal();
 
 const initialPage = pageHashes.indexOf(location.hash) + 1;
 if (initialPage > 1) showPage(initialPage);
+else queueAdjacentArtwork(1);
 
 function setBook(open) {
-  if (open) loadArtwork(bookModal, 'panel');
+  if (open) {
+    loadArtwork(bookModal, 'panel', 'high');
+    for (const image of bookModal.querySelectorAll('img[fetchpriority="low"]')) image.fetchPriority = 'high';
+  }
   if (open && !memoryBookState.isBookOpen) replayPanelEntrance(bookModal);
   memoryBookState.isBookOpen = open;
   bookFootsteps.classList.toggle('has-started',open);
@@ -322,6 +372,9 @@ function renderMemoryBookState() {
 }
 
 bookTriggers.forEach((trigger) => {
+  const prepareBook = () => loadArtwork(bookModal, 'panel', 'low');
+  trigger.addEventListener('pointerenter', prepareBook, {once:true});
+  trigger.addEventListener('focus', prepareBook, {once:true});
   trigger.addEventListener('click', () => setBook(true));
   trigger.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setBook(true); }

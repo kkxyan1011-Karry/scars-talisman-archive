@@ -64,10 +64,15 @@
     }
   }
 
-  function prepare() {
+  function prepare(priority = 'auto') {
     if (prepared) return;
     prepared = true;
-    for (const image of overlay.querySelectorAll('img[data-src]')) image.src = image.dataset.src;
+    for (const image of overlay.querySelectorAll('img[data-src]')) {
+      image.fetchPriority = priority;
+      image.decoding = 'async';
+      image.src = image.dataset.src;
+      if (priority === 'low') image.decode().catch(() => {});
+    }
     for (const [order, {file, crop, at, feedback}] of works.entries()) {
       const [sourceWidth,left,top,width,height] = crop;
       const [x,y,extent,angle] = at;
@@ -83,6 +88,8 @@
       const ink = document.createElement('div');
       ink.className = 'workshop-piece-ink';
       const image = document.createElement('img');
+      image.fetchPriority = priority;
+      image.decoding = 'async';
       image.src = 'assets/workshop/works/' + encodeURIComponent(file);
       image.alt = `Clay work ${order + 1}`;
       image.draggable = false;
@@ -90,6 +97,7 @@
       image.style.left = `${-left / width * 100}%`;
       image.style.top = `${-top / height * 100}%`;
       ink.append(image);
+      if (priority === 'low') image.decode().catch(() => {});
       piece.append(ink);
       collection.append(piece);
 
@@ -132,7 +140,7 @@
   }
 
   function open() {
-    prepare();
+    prepare('high');
     resetPieceFeedback();
     pageOffsetOnOpen = -originPage.getBoundingClientRect().top;
     for (const page of pages) page.inert = true;
@@ -158,6 +166,16 @@
     }
     if (restoreFocus) opener.focus({preventScroll:true});
   }
+  let previewTimer;
+  function previewWorkshop() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => prepare('low'), 480);
+  }
+  originPage.addEventListener('site:enter', previewWorkshop);
+  originPage.addEventListener('site:leave', () => clearTimeout(previewTimer));
+  if (originPage.hasAttribute('data-page-active')) previewWorkshop();
+  opener.addEventListener('pointerenter', () => prepare('low'), {once:true});
+  opener.addEventListener('focus', () => prepare('low'), {once:true});
   opener.addEventListener('click', open);
   originPage.addEventListener('site:leave', () => close(false,false));
   backButton.addEventListener('click', () => close());

@@ -148,7 +148,7 @@
     button.style.setProperty('--work-x',x+'%');
     button.style.setProperty('--work-y',y+'%');
     button.style.setProperty('--work-width',width+'%');
-    button.style.setProperty('--work-delay',(540+(index%16)*53)+'ms');
+    button.style.setProperty('--work-delay',(150+(index%8)*28)+'ms');
     const art=document.createElement('canvas');
     art.width=art.height=behind?660:440;
     art.setAttribute('aria-hidden','true');
@@ -241,6 +241,10 @@
     if(event.key==='Escape'){event.preventDefault();void closeDetail();}
     if(event.key==='Tab'){event.preventDefault();close.focus();}
   });
+  page.addEventListener('site:warm', () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(enter, {timeout: 750});
+    else setTimeout(enter, 0);
+  }, {once: true});
   page.addEventListener('site:enter',enter);
   page.addEventListener('site:leave',()=>{
     if(inspected) finishClose(false);
